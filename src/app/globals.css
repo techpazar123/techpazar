@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.75rem;
+
+    /* Mobil alt navigasyon yüksekliği */
+    --bottom-nav-h: 64px;
+
+    /* iOS safe area (notch / home indicator) */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Yatay taşmayı engelle - mobilde kritik */
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  /* Tüm görseller responsive */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Mobilde otomatik zoom önle: 16px input fontu */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  @screen md {
+    input,
+    textarea,
+    select {
+      font-size: 14px;
+    }
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+
+  /* Yatay scroll konteynerlerinde scrollbar gizle */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Section padding - mobile-first */
+  .section-padding {
+    @apply py-10 md:py-16 lg:py-20;
+  }
+
+  /* Hero gradient (lacivert dominantlı) */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      rgb(10 21 53) 0%,
+      rgb(30 58 138) 50%,
+      rgb(37 99 235) 100%
+    );
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Bottom nav için ana içeriğe boşluk (sadece mobilde) */
+  .with-bottom-nav {
+    padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom));
+  }
+  @screen md {
+    .with-bottom-nav {
+      padding-bottom: 0;
+    }
+  }
+
+  /* Sticky alt CTA çubuğu */
+  .sticky-bottom-cta {
+    @apply fixed left-0 right-0 z-30 bg-white border-t border-slate-200;
+    bottom: 0;
+    padding-bottom: calc(0.75rem + var(--safe-bottom));
+    padding-top: 0.75rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .safe-pt {
+    padding-top: var(--safe-top);
+  }
+  .safe-pb {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  /* Dokunmaya uygun min hedef (44x44) */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .snap-start {
+    scroll-snap-align: start;
+  }
+}
