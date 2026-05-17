@@ -11,7 +11,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { getProductImage } from "@/lib/image-utils";
 import {
   Plus,
   Edit2,
@@ -152,20 +152,15 @@ export default function AdminProductsPage() {
                 {filtered.map((p) => {
                   const finalPrice = p.discountPrice ?? p.price;
                   return (
-                    <tr key={p.id} className="hover:bg-slate-50/60">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3 min-w-0">
                           <div className="relative w-12 h-12 rounded-md overflow-hidden bg-slate-100 flex-shrink-0">
-                            {p.images[0] && (
-                              <Image
-                                src={p.images[0]}
-                                alt={p.name}
-                                fill
-                                className="object-cover"
-                                sizes="48px"
-                                unoptimized
-                              />
-                            )}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={getProductImage(p.images)}
+                              alt={p.name}
+                              className="absolute inset-0 w-full h-full object-cover"
+                            />
                           </div>
                           <div className="min-w-0">
                             <div className="font-medium text-slate-900 truncate">

@@ -16,9 +16,11 @@ import { Heart, ShoppingCart } from "lucide-react";
 import { Product } from "@/types";
 import { Badge } from "@/components/ui/card";
 import { calculateDiscount, formatPrice, cn } from "@/lib/utils";
+import { getProductImage, DEFAULT_PRODUCT_IMAGE } from "@/lib/image-utils";
 import { useCart } from "@/context/cart-context";
 import { useFavorites } from "@/context/favorites-context";
 import { toast } from "sonner";
+import { useState } from "react";
 
 interface ProductCardProps {
   product: Product;
@@ -28,6 +30,9 @@ interface ProductCardProps {
 export function ProductCard({ product, className }: ProductCardProps) {
   const { addItem } = useCart();
   const { isFavorite, toggleFavorite } = useFavorites();
+  const [imgError, setImgError] = useState(false);
+
+  const imgSrc = imgError ? DEFAULT_PRODUCT_IMAGE : getProductImage(product.images);
 
   const fav = isFavorite(product.id);
   const discount = calculateDiscount(product.price, product.discountPrice);
@@ -65,16 +70,31 @@ export function ProductCard({ product, className }: ProductCardProps) {
     >
       {/* Resim alanı */}
       <div className="relative aspect-square overflow-hidden bg-slate-50">
-        <Image
-          src={product.images[0]}
-          alt={product.name}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className={cn(
-            "object-cover transition-transform duration-300 group-hover:scale-105",
-            !inStock && "grayscale opacity-60",
-          )}
-        />
+        {imgSrc.startsWith("data:") ? (
+          // Base64 görseller — next/image yerine düz <img>
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={imgSrc}
+            alt={product.name}
+            className={cn(
+              "absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105",
+              !inStock && "grayscale opacity-60",
+            )}
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <Image
+            src={imgSrc}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className={cn(
+              "object-cover transition-transform duration-300 group-hover:scale-105",
+              !inStock && "grayscale opacity-60",
+            )}
+            onError={() => setImgError(true)}
+          />
+        )}
 
         {/* Etiketler (sol üst) — mobilde daha küçük */}
         <div className="absolute top-2 left-2 md:top-3 md:left-3 flex flex-col gap-1">

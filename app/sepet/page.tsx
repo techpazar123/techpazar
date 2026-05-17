@@ -32,6 +32,7 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/cart-context";
 import { formatPrice } from "@/lib/utils";
+import { getProductImage } from "@/lib/image-utils";
 
 const FREE_SHIPPING_THRESHOLD = 1500;
 const SHIPPING_FEE = 49.9;
@@ -145,7 +146,7 @@ export default function CartPage() {
                     className="relative h-20 w-20 md:h-28 md:w-28 shrink-0 rounded-lg overflow-hidden bg-slate-50"
                   >
                     <Image
-                      src={item.product.images[0]}
+                      src={getProductImage(item.product.images)}
                       alt={item.product.name}
                       fill
                       sizes="(max-width: 768px) 80px, 120px"

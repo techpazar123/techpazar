@@ -49,6 +49,10 @@ import { useCart } from "@/context/cart-context";
 import { useFavorites } from "@/context/favorites-context";
 import { getCategoryBySlug } from "@/data/categories";
 import { siteConfig } from "@/lib/config";
+import {
+  sanitizeImages,
+  DEFAULT_PRODUCT_IMAGE,
+} from "@/lib/image-utils";
 import { toast } from "sonner";
 
 export default function ProductDetailPage() {
@@ -118,6 +122,10 @@ export default function ProductDetailPage() {
   const fav = isFavorite(product.id);
   const category = getCategoryBySlug(product.category);
 
+  // Görsel listesi — boşsa varsayılan placeholder eklenir
+  const safeImages = sanitizeImages(product.images);
+  const currentImage = safeImages[activeImage] ?? DEFAULT_PRODUCT_IMAGE;
+
   function handleAddToCart() {
     if (!product || !inStock) return;
     addItem(product, quantity);
@@ -173,17 +181,29 @@ export default function ProductDetailPage() {
           {/* ───── Galeri ───── */}
           <div className="space-y-3">
             <div className="relative aspect-square bg-white rounded-xl md:rounded-2xl overflow-hidden border border-slate-200">
-              <Image
-                src={product.images[activeImage]}
-                alt={product.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className={cn(
-                  "object-cover",
-                  !inStock && "grayscale opacity-70",
-                )}
-              />
+              {currentImage.startsWith("data:") ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={currentImage}
+                  alt={product.name}
+                  className={cn(
+                    "absolute inset-0 w-full h-full object-cover",
+                    !inStock && "grayscale opacity-70",
+                  )}
+                />
+              ) : (
+                <Image
+                  src={currentImage}
+                  alt={product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={cn(
+                    "object-cover",
+                    !inStock && "grayscale opacity-70",
+                  )}
+                />
+              )}
               <div className="absolute top-3 left-3 md:top-4 md:left-4 flex flex-col gap-1.5">
                 {!inStock && <Badge variant="soldout">Stokta Yok</Badge>}
                 {inStock && discount > 0 && (
@@ -209,9 +229,9 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Thumbnail satırı — yatay scroll mobilde */}
-            {product.images.length > 1 && (
+            {safeImages.length > 1 && (
               <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                {product.images.map((img, i) => (
+                {safeImages.map((img, i) => (
                   <button
                     key={i}
                     type="button"
@@ -224,13 +244,22 @@ export default function ProductDetailPage() {
                     )}
                     aria-label={`Görsel ${i + 1}`}
                   >
-                    <Image
-                      src={img}
-                      alt={`${product.name} - ${i + 1}`}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
+                    {img.startsWith("data:") ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={img}
+                        alt={`${product.name} - ${i + 1}`}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Image
+                        src={img}
+                        alt={`${product.name} - ${i + 1}`}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    )}
                   </button>
                 ))}
               </div>

@@ -13,9 +13,9 @@ export const siteConfig = {
 
   // İletişim bilgileri
   contact: {
-    phone: "+90 555 555 5555",
+    phone: "05XX XXX XX XX",
     whatsapp: "905555555555", // ülke kodu + numara (başında + olmadan)
-    email: "destek@techpazar.com",
+    email: "info@techpazar.com",
     address: "İzmir, Türkiye",
   },
 

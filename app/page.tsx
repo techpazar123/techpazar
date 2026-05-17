@@ -5,6 +5,7 @@ import { CategoriesSection } from "@/components/home/categories-section";
 import { FeaturedProducts } from "@/components/home/featured-products";
 import { PromoBanner } from "@/components/home/promo-banner";
 import { ReviewsSection } from "@/components/home/reviews-section";
+import { ContactSection } from "@/components/home/contact-section";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,7 @@ export default function HomePage() {
       <FeaturedProducts />
       <PromoBanner />
       <ReviewsSection />
+      <ContactSection />
     </SiteShell>
   );
 }

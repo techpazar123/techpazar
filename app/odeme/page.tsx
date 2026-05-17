@@ -37,6 +37,7 @@ import { Input, Label, Textarea } from "@/components/ui/input";
 import { useCart } from "@/context/cart-context";
 import { siteConfig } from "@/lib/config";
 import { cn, formatPrice, generateOrderNumber } from "@/lib/utils";
+import { getProductImage } from "@/lib/image-utils";
 import { createOrder } from "@/lib/orders-store";
 import { PaymentMethod, Order } from "@/types";
 import { toast } from "sonner";
@@ -311,7 +312,7 @@ export default function CheckoutPage() {
                     <li key={item.productId} className="flex gap-3">
                       <div className="relative h-14 w-14 shrink-0 rounded-lg overflow-hidden bg-slate-50 border border-slate-200">
                         <Image
-                          src={item.product.images[0]}
+                          src={getProductImage(item.product.images)}
                           alt={item.product.name}
                           fill
                           sizes="56px"
@@ -477,7 +478,7 @@ export default function CheckoutPage() {
                     <li key={item.productId} className="flex gap-3">
                       <div className="relative h-14 w-14 shrink-0 rounded-lg overflow-hidden bg-slate-50 border border-slate-200">
                         <Image
-                          src={item.product.images[0]}
+                          src={getProductImage(item.product.images)}
                           alt={item.product.name}
                           fill
                           sizes="56px"

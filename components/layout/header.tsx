@@ -293,6 +293,9 @@ export function Header() {
                 <DrawerLink href="/sepet" onClick={closeAll}>
                   Sepetim {totalItems > 0 && `(${totalItems})`}
                 </DrawerLink>
+                <DrawerLink href="/#iletisim" onClick={closeAll}>
+                  İletişim
+                </DrawerLink>
               </nav>
 
               {/* Kategoriler */}

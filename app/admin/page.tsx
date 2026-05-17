@@ -29,6 +29,7 @@ import { getAllProducts } from "@/lib/products-store";
 import { getAllOrders } from "@/lib/orders-store";
 import { Product, Order, ORDER_STATUS_LABELS } from "@/types";
 import { formatPrice, formatDate } from "@/lib/utils";
+import { getProductImage } from "@/lib/image-utils";
 import { siteConfig } from "@/lib/config";
 
 export default function AdminDashboardPage() {
@@ -278,7 +279,7 @@ export default function AdminDashboardPage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={p.images[0]}
+                    src={getProductImage(p.images)}
                     alt={p.name}
                     className="w-12 h-12 rounded-md object-cover bg-slate-100 flex-shrink-0"
                   />
